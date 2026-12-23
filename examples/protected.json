@@ -1,0 +1,45 @@
+{
+  "mode": "operator",
+  "deadline": 27,
+  "maxParallel": 1,
+  "extraQuota": 0,
+  "nodes": [
+    {
+      "name": "worker",
+      "pool": "workers",
+      "zone": "east",
+      "machine": "small",
+      "milliCPU": 100,
+      "memoryMiB": 2048,
+      "slots": 4,
+      "consent": true,
+      "upgrade": true,
+      "replaceMinutes": 1
+    },
+    {
+      "name": "worker2",
+      "pool": "workers",
+      "zone": "east",
+      "machine": "small",
+      "milliCPU": 100,
+      "memoryMiB": 2048,
+      "slots": 4,
+      "consent": true,
+      "upgrade": false,
+      "replaceMinutes": 4
+    }
+  ],
+  "pods": [
+    {
+      "name": "sample",
+      "group": "api",
+      "node": "worker",
+      "milliCPU": 50,
+      "memoryMiB": 16,
+      "readyMinutes": 2
+    }
+  ],
+  "minimumReady": {
+    "api": 1
+  }
+}

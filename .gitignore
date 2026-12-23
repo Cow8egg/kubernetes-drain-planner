@@ -1,0 +1,6 @@
+/kubernetes-drain-planner
+/drain-planner
+*.plan.json
+*.kubeconfig
+/coverage.out
+/observed.local.json

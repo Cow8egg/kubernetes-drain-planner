@@ -1,0 +1,14 @@
+# Linux amd64. No host socket or elevated runner required.
+default:
+  image: golang:1.27.5-bookworm@sha256:d0734662b38262ef9459e5e277c06ecc8764b0e0fe423832aad928f1be565a65
+
+variables:
+  GIT_DEPTH: "0"
+  GOTOOLCHAIN: local
+
+verify:
+  timeout: 30m
+  script:
+    - trap 'rc=$?; bash ci/guard.sh || exit 1; exit "$rc"' EXIT
+    - bash ci/check.sh
+    - bash ci/audit.sh

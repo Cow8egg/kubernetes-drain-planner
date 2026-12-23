@@ -1,0 +1,9 @@
+[
+  {
+    "action": "replace",
+    "targets": ["a"],
+    "elapsedMinutes": 9,
+    "extraReadyMinutes": {"api-0": 3},
+    "destinations": {"api-0": "c"}
+  }
+]

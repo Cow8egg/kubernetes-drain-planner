@@ -1,0 +1,81 @@
+{
+  "mode": "gke",
+  "deadline": 10,
+  "maxParallel": 2,
+  "extraQuota": 1,
+  "nodes": [
+    {
+      "name": "a",
+      "pool": "workers",
+      "zone": "east",
+      "machine": "small",
+      "milliCPU": 1000,
+      "memoryMiB": 2048,
+      "slots": 4,
+      "consent": true,
+      "upgrade": true,
+      "replaceMinutes": 4
+    },
+    {
+      "name": "b",
+      "pool": "second",
+      "zone": "east",
+      "machine": "small",
+      "milliCPU": 1000,
+      "memoryMiB": 2048,
+      "slots": 4,
+      "consent": true,
+      "upgrade": true,
+      "replaceMinutes": 4
+    },
+    {
+      "name": "fast",
+      "pool": "workers",
+      "zone": "east",
+      "machine": "small",
+      "milliCPU": 1000,
+      "memoryMiB": 2048,
+      "slots": 4,
+      "consent": true,
+      "upgrade": false,
+      "rental": {
+        "startMinutes": 1,
+        "billingMinutes": 5,
+        "microUSDPerMinute": 20
+      }
+    }
+  ],
+  "pods": [
+    {
+      "name": "api-0",
+      "group": "api",
+      "node": "a",
+      "milliCPU": 800,
+      "memoryMiB": 128,
+      "readyMinutes": 2
+    }
+  ],
+  "minimumReady": {
+    "api": 0
+  },
+  "allowedPolicies": [
+    {
+      "pool": "workers",
+      "earliestMinute": 0,
+      "surge": 0,
+      "maxUnavailable": 1
+    },
+    {
+      "pool": "second",
+      "earliestMinute": 0,
+      "surge": 0,
+      "maxUnavailable": 1
+    },
+    {
+      "pool": "workers",
+      "earliestMinute": 0,
+      "surge": 1,
+      "maxUnavailable": 0
+    }
+  ]
+}

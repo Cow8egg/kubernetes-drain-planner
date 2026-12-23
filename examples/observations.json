@@ -1,0 +1,9 @@
+[
+  {
+    "action": "provision",
+    "targets": ["economy"],
+    "elapsedMinutes": 4,
+    "provisionFailed": true,
+    "extraPodArrived": true
+  }
+]

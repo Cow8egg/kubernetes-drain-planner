@@ -1,0 +1,111 @@
+{
+  "mode": "operator",
+  "deadline": 27,
+  "maxParallel": 2,
+  "extraQuota": 1,
+  "nodes": [
+    {
+      "name": "a",
+      "pool": "workers",
+      "zone": "east",
+      "machine": "small",
+      "milliCPU": 1000,
+      "memoryMiB": 2048,
+      "slots": 4,
+      "consent": true,
+      "upgrade": true,
+      "replaceMinutes": 4
+    },
+    {
+      "name": "b",
+      "pool": "workers",
+      "zone": "east",
+      "machine": "small",
+      "milliCPU": 1000,
+      "memoryMiB": 2048,
+      "slots": 4,
+      "consent": true,
+      "upgrade": true,
+      "replaceMinutes": 4
+    },
+    {
+      "name": "c",
+      "pool": "workers",
+      "zone": "east",
+      "machine": "small",
+      "milliCPU": 1000,
+      "memoryMiB": 2048,
+      "slots": 4,
+      "consent": true,
+      "upgrade": true,
+      "replaceMinutes": 4
+    },
+    {
+      "name": "fast",
+      "pool": "workers",
+      "zone": "east",
+      "machine": "small",
+      "milliCPU": 1000,
+      "memoryMiB": 2048,
+      "slots": 4,
+      "consent": true,
+      "upgrade": false,
+      "rental": {
+        "startMinutes": 1,
+        "billingMinutes": 5,
+        "microUSDPerMinute": 20
+      }
+    },
+    {
+      "name": "economy",
+      "pool": "workers",
+      "zone": "east",
+      "machine": "small",
+      "milliCPU": 1000,
+      "memoryMiB": 2048,
+      "slots": 4,
+      "consent": true,
+      "upgrade": false,
+      "rental": {
+        "startMinutes": 4,
+        "billingMinutes": 5,
+        "microUSDPerMinute": 7
+      }
+    }
+  ],
+  "pods": [
+    {
+      "name": "api-0",
+      "group": "api",
+      "node": "a",
+      "milliCPU": 800,
+      "memoryMiB": 128,
+      "readyMinutes": 2
+    },
+    {
+      "name": "api-1",
+      "group": "api",
+      "node": "b",
+      "milliCPU": 800,
+      "memoryMiB": 128,
+      "readyMinutes": 2
+    }
+  ],
+  "minimumReady": {
+    "api": 1
+  },
+  "faults": {
+    "provisionFailurePercent": 20,
+    "maxReadyDelay": 3,
+    "demandPercent": 40,
+    "arrivalMinute": 5,
+    "extraPod": {
+      "name": "queue",
+      "group": "api",
+      "node": "",
+      "milliCPU": 150,
+      "memoryMiB": 128,
+      "readyMinutes": 2
+    }
+  }
+}

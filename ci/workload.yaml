@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sample
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: sample}
+  template:
+    metadata:
+      labels: {app: sample}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 1
+      readinessGates:
+        - conditionType: lab.dev/approved
+      nodeSelector: {lab.dev/eligible: "true"}
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        # Bundled in the digest-pinned kind image. No external pull.
+        - name: sample
+          image: registry.k8s.io/pause:3.10
+          imagePullPolicy: Never
+          resources:
+            requests: {cpu: 50m, memory: 16Mi}
+            limits: {cpu: 50m, memory: 16Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: sample
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: {app: sample}
