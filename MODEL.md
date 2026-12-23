@@ -28,7 +28,7 @@ Verification reconstructs action legality, readiness barriers, generation, volum
 
 ## Normalize capacity first
 
-Start with [recycle.json](examples/recycle.json). All times are integer minutes. Keep inputs below 2 MiB. The decoder rejects unknown fields and extra JSON documents. Supply unique field names and use the exact spelling shown in the examples. Remove secrets and customer identifiers before export. The command performs no network calls. Standard output includes the supplied identifiers.
+Start with [recycle.json](examples/recycle.json). All times are integer minutes. Keep inputs below 2 MiB. The decoder rejects duplicate keys, unknown or incorrectly capitalized fields and extra JSON documents. Supply unique field names and use the exact spelling shown in the examples. Remove secrets and customer identifiers before export. The command performs no network calls. Standard output includes the supplied identifiers.
 
 | Field | Meaning |
 | --- | --- |

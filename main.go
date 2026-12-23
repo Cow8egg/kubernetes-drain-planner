@@ -2,7 +2,6 @@
 package main
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -14,6 +13,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	strictjson "sigs.k8s.io/json"
 
 	"github.com/Cow8egg/kubernetes-drain-planner/planner"
 )
@@ -32,13 +33,13 @@ func read(name string, dst any) error {
 	if len(b) > maxSize {
 		return errors.New("input exceeds 2 MiB")
 	}
-	dec := json.NewDecoder(bytes.NewReader(b))
-	dec.DisallowUnknownFields()
-	if err = dec.Decode(dst); err != nil {
+	// A repeated budget or consent flag makes a snapshot ambiguous.
+	problems, err := strictjson.UnmarshalStrict(b, dst)
+	if err != nil {
 		return err
 	}
-	if dec.Decode(new(any)) != io.EOF {
-		return errors.New("expected a single JSON value")
+	if len(problems) != 0 {
+		return problems[0]
 	}
 	return nil
 }

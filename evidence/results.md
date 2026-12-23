@@ -15,6 +15,8 @@ Run `bash ci/kind.sh` from the repository root with Docker, kind v0.33.0, kubect
 
 Both eviction decisions matched, including one approved placement. This checks a single replica with one eligible destination. It exercises the real scheduler, deployment controller, budget controller and eviction API. The workload runs the pause image already bundled in the pinned node image. The test re-registers the same worker container. It cannot validate a provider image upgrade, cloud billing, volume timing, the synthetic duration estimates or a larger false-safe rate.
 
+The kind node image is an external test fixture. A Trivy 0.77.0 scan of the pinned arm64 image on 23 December 2026 reported 387 high and seven critical package findings. These counts include repeated dependencies across bundled binaries. Never reuse this test node as a production base. Use a disposable engine without access to production credentials. The planner itself runs without Docker.
+
 ## Exhaustive comparison and failure cases
 
 `go test ./planner -run TestExhaustiveReference -count=1` runs four fixtures against deadlines of 14, 16 and 27 minutes. The reference enumerates source bit masks and all single-slot transitions with no pruning. It shares transition semantics and Kubernetes filters, with independent enumeration, scoring and event replay. All 12 comparisons agreed on feasibility and the objective tuple where feasible. Common errors in shared assumptions remain possible.
@@ -62,3 +64,5 @@ Run `python3 ci/mutate.py` from the repository root. Each case copies only the G
 | Trust altered usage totals during replay | PendingAndReplayTampering |
 
 All seven changes were detected. The unmodified package passed afterward.
+
+A separate CLI review removed each of the 11 non-wait actions from the 19-minute schedule in turn. Replay rejected all 11 versions and a separate change to the reported bill. Wait entries are explanatory when subsequent timestamps already prove the required delay. A one-state expansion limit returned no incumbent. The observation example resumed at minute four.
